@@ -107,6 +107,8 @@ Login as admin.
 
 ### Manually set voting to end now
 
+TODO isnt't there a management command for that?
+
 Enter Django shell using `python manage.py shell`. Type `%cpaste`, then paste the following (including `--`) and press Enter:
 ```
 from helios.models import Election
@@ -114,7 +116,7 @@ from datetime import datetime
 
 e = Election.objects.latest('created_at')
 e.voting_ends_at = datetime.now()
-e.voting_ends_at = datetime.now()
+e.save()
 exit()
 --
 ```
