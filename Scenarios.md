@@ -129,4 +129,5 @@ exit()
 - You should see a modal. TODO message
 - Click "Confirm election close"
 - You should see "Election closed at... Waiting for results."
-- TODO: The system breaks here :(
+- Then, you should immediately see "Election status: Completed"
+- You can view the results in a PDF
