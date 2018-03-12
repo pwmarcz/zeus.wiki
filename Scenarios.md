@@ -71,4 +71,61 @@ Login as admin.
 - Click Send
 - Emails should be sent (if testing locally, check console)
 
+### Freeze the election
 
+- Go to "Election admin actions"
+- Click "Freeze election"
+- You should see a confirmation modal
+- Click "Confirm freeze"
+- You should see "Election status" change to "Voting"
+- Notify voters again. This time, they should receive a link  for voting.
+
+## Vote in election
+
+### Enter the election site
+
+- Log out
+- Go to link received in email ("follow the link below")
+- You should see election information
+
+### Vote!
+
+- Click "Enter voting booth"
+- You should see an intro page with "Start button"
+- Click "Start"
+- You should see choices
+- Select some choices
+- Click "BALLOT_CONTINUE_BUTTON"
+- You should proceed to the second page
+- Select "ELECTION_TERMS_LABEL" checkbox
+- Click "SUBMIT_BALLOT"
+- You should see "Your vote has been successfully cast."
+- You should receive an email with encrypted vote
+- TODO a lot of untranslated text
+
+## Finish the election
+
+### Manually set voting to end now
+
+Enter Django shell using `python manage.py shell`. Type `%cpaste`, then paste the following (including `--`) and press Enter:
+```
+from helios.models import Election
+from datetime import datetime
+
+e = Election.objects.latest('created_at')
+e.voting_ends_at = datetime.now()
+e.voting_ends_at = datetime.now()
+exit()
+--
+```
+
+### Close election
+
+- Log in as admin again
+- Go to election list, click election name
+- Click "Close election"
+- You should see a modal. TODO message
+- Click "Confirm election close"
+- You should see "Election closed at... Waiting for results."
+
+- TODO: The system breaks here :(
