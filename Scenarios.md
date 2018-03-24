@@ -131,3 +131,20 @@ exit()
 - You should see "Election closed at... Waiting for results."
 - Then, you should immediately see "Election status: Completed"
 - You can view the results in a PDF
+
+## Trustees
+
+- Create a new election (see "Create a new election"), but in "Trustees" enter:
+```
+John Doe,johndoe@example.com
+```
+- Go to "Trustees list". You should see a single trustee
+- Click "Send trustee login url". An email should appear in your console.
+- Open an incognito window, and enter the trustee login link from email
+- Download your trustee key, and save it.
+- Enter the link again, upload the file again, click Verify to confirm you possess the key
+- Go back to main window with trustees list. You should see "Key verified".
+
+### After the election
+
+TODO...
